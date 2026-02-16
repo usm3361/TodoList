@@ -35,7 +35,7 @@ const Form = ({ setTodos }) => {
           <option value="very-important">Very important</option>
         </select>
         <button onClick={addTodo}>Save Todo</button>
-        <button onClick={ClearTitle}>Clear</button>
+        <button>Clear</button>
       </form>
     </div>
   );
