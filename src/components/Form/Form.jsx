@@ -1,19 +1,8 @@
-import { useState } from "react";
 
-const Form = ({ setTodos }) => {
-  const [todo, setTodo] = useState({});
-  
+import { useTodosContext } from "../context/todoContext";
 
-  const addTodo = (e) => {
-    e.preventDefault();
-    setTodos((prev) => [...prev, todo]);
-  };
-
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setTodo((prev) => ({ ...prev, [name]: value }));
-    console.log(todo);
-  };
+const Form = () => {
+  const {handleChange,addTodo,clearInput,inputRef} = useTodosContext()
 
 
   return (
@@ -26,6 +15,7 @@ const Form = ({ setTodos }) => {
           type="text"
           name="title"
           placeholder="What to yo need to do?"
+          ref={inputRef}
         />
 
         <label htmlFor="">Priority</label>
@@ -35,7 +25,7 @@ const Form = ({ setTodos }) => {
           <option value="very-important">Very important</option>
         </select>
         <button onClick={addTodo}>Save Todo</button>
-        <button>Clear</button>
+        <button onClick={clearInput}>Clear</button>
       </form>
     </div>
   );

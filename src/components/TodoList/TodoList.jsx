@@ -1,5 +1,7 @@
-const TodoList = (props) => {
-  const { todos } = props;
+import { useTodosContext } from "../context/todoContext";
+
+const TodoList = () => {
+  const {todos} = useTodosContext()
   return (
     <>
       {todos.map((todo,index) => (
